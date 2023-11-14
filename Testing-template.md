@@ -36,9 +36,13 @@ example
 │       └── Header.tsx
 ```
 
-## UI component
+## UI component test
 
-Each component will be unit tested with the following template
+Each component will be unit tested with the following template.
+The test starts with rendering `<TestingComponent/>` from its containing folder. 
+Next, we test the content in `<TestingComponent/>` by querying the DOM node from the container `screen` using `getByRole`. This method is recommended because an accessible name is needed for the element by using this method.
+
+Other methods such as `getByLabelText`, `getByText`, `getByDisplayValue` can also be useful for retrieving form, text elements. See more info [here](https://testing-library.com/docs/queries/about#priority)
 
 ```tsx
 import TestingComponent from '@/components/TestingComponent/TestingComponent'
@@ -49,12 +53,23 @@ describe('TestingComponent', () => {
   it('renders component', () => {
     render(<TestingComponent />)
 
-    const testingComponent = screen.getByRole('<aria_semantic_role>', {
+    const testingComponent = screen.getByRole('<aria_semantic_name>', {
       name: '',
     })
 
     expect(testingComponent).toBeInTheDocument()
   })
 })
-
 ```
+### Resources
+
+[List of ARIA semantics](https://www.w3.org/TR/html-aria/#docconformance)
+
+## Snapshot test
+
+
+
+## Event test
+
+
+## API function test
