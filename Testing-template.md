@@ -94,6 +94,10 @@ npm test -- -u
 
 ## API function test
 
+### [How to load environment variable](https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#test-environment-variables)
+
+We usually store tokens in `src/.env` or `src/.env.local`. For testing purpose, let's keep the API tokens in `src/.env.test` or `src/.env.test.local` instead. Note that keeping it `.local` means we don't want it on remote repo (should be in `.gitignore`)
+
 
 ## Skipping a test
 
