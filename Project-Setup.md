@@ -7,18 +7,21 @@ Website of OpenBC
 -   [Getting Started](#getting-started)
     -   [Prerequisites](#prerequisites)
     -   [Installation](#installation)
+    -   [Recommended VS Code Extensions](#recommended-vs-code-extensions)
 -   [Development](#development)
     -   [Running Locally](#running-locally)
 
 ## Getting Started
 
-This project is website of OpenBC
+To set up the project locally on your system, please follow the steps below:
 
 ### Prerequisites
 
--   [Node.js](https://nodejs.org/)
--   [npm](https://www.npmjs.com/) or [Yarn](https://yarnpkg.com/)
+Before proceeding with the installation, make sure you have the following prerequisites:
+
+-   [Node.js](https://nodejs.org/) (LTS version 20)
 -   [VS Code](https://code.visualstudio.com/)
+-   **SSH Key Setup:** Ensure that you have set up your SSH key for authentication. If you haven't done this yet, follow the [GitHub guide on generating and adding SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) before starting the project installation.
 
 ### Installation
 
@@ -38,14 +41,31 @@ This project is website of OpenBC
 
     ```bash
     npm install
-    # or
-    yarn
     ```
 
-### Running Locally
+### Recommended VS Code Extensions
+
+For an optimal development experience, consider installing the following VS Code extensions. They are recommended for this workspace:
+
+-   [Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+-   [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+-   [Flutter Color](https://marketplace.visualstudio.com/items?itemName=circlecodesolution.ccs-flutter-color)
+-   [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+
+Install these extensions either through the VS Code Extensions sidebar or by running the following commands in the terminal:
 
 ```bash
-npm start
-# or
-yarn start
+code --install-extension esbenp.prettier-vscode
+```
+
+```bash
+code --install-extension dbaeumer.vscode-eslint
+```
+
+```bash
+code --install-extension circlecodesolution.ccs-flutter-color
+```
+
+```bash
+code --install-extension streetsidesoftware.code-spell-checker
 ```
