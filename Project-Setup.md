@@ -69,3 +69,20 @@ code --install-extension circlecodesolution.ccs-flutter-color
 ```bash
 code --install-extension streetsidesoftware.code-spell-checker
 ```
+
+## Development
+
+### Running Locally
+
+To run the project locally, follow these steps:
+
+1. In the VS Code terminal, start the development server using the following command:
+
+    ```bash
+    npm start
+    ```
+
+2. Open your web browser and navigate to [http://localhost:3000](http://localhost:3000).
+
+The project is now running locally, and you can view it in your browser. Keep the terminal open to maintain the project's active state.
+
