@@ -5,6 +5,9 @@
 ## Table of contents
 
 * [Coding style guide](#coding-style-guide)
+  * [Folders and files](#folders-and-files)
+    * [Naming conventions for files](#naming-conventions-for-files)
+    * [Kebab case for file and folder names](#kebab-case-for-file-and-folder-names)
   * [Git](#git)
     * [Branch naming](#Branch-naming)
     * [PR Style](#pr-Style)
@@ -12,11 +15,48 @@
     * [Naming](#naming)
     * [Naming Conventions](#naming-conventions)
     * [Naming Booleans](#naming-booleans)
+    * [Naming Arrays](#naming-arrays)
+    * [Naming Objects](#naming-objects)
     * [Brackets](#brackets)
     * [Spaces](#spaces)
     * [Semicolons](#semicolons)
     * [Code Comments](#code-comments)
- * [Reference](#reference)
+    * [Avoid return types](#avoid-return-types)
+    * [Return early principle](#return-early-principle)
+  * [React](#react)
+    * [Functional Components](#functional-components)
+    * [Disallow multiple component definition per file](#disallow-multiple-component-definition-per-file)
+  * [Reference](#reference)
+
+## Folders and files
+
+### Naming conventions for files
+
+When defining a class or an enum, the file containing the code should have a name that matches the name of the class or enum.
+
+```typescript
+// File: MyClass.ts
+class MyClass {
+}
+```
+
+For files containing groups of related functions, the file name should describe the purpose of those functions. 
+
+```typescript
+// File: StringUtils.ts
+export function capitalizeFirstLetter(input: string) {
+}
+
+export function truncateString(input: string, maxLength: number) {
+}
+```
+
+### Kebab case for file and folder names
+
+Instead of using spaces or underscores, separate words in a folder and file name with hyphens.
+
+`my-file-name.ts`
+
 
 ## Git
 
@@ -26,40 +66,21 @@ The main branch is labeled `main`.
 
 #### Prefixes
 
-Development branches are labeled `<username>/<type>/<name>`.
+Development branches are labeled `features/<name>`.
 
-where `<username>` is your GitHub username,
-
-and `<type>` is one of the following and describes the type of change being made:
-
-- **feature** The addition of a new behavior, consumer effecting
-
-- **bug** Fix for an issue, or something not working as intended
-
-- **upkeep** Regular maintenance-like submissions. Including updates to dev facing environment and dependency updates
-
-and `<name>` is a short name for what is changing.
+where `<name>` is a short name for what is changing.
 
 #### Characters
 
-- All lowercase
-- To separate words, use `-` instead of `_`
+- Pascal or camel case for branch names e.g. `newFeature` or `NewFeature`
 - Don’t use `/` or `\`, except to separate prefixes from the name of the branch
 - Don’t use special characters
 
 #### Examples
 
 Add a new feature
-- **Acceptable:** `feature/new-feature`
-- **Unacceptable:** `feature/new_feature` (Underscore used to separate words)
-
-Fix a bug
-- **Acceptable:** `bug/fix-bug-123`
-- **Unacceptable:** `fix-bug-123` (Missing prefix)
-
-Update dependencies
-- **Acceptable:** `upkeep/new-deps`
-- **Unacceptable:** `upkeep\NewDeps` (Backslash and not all lowercase)
+- **Acceptable:** `feature/newFeature`
+- **Unacceptable:** `feature/newfeature`
 
 ### PR style
 
@@ -108,17 +129,13 @@ Distinguish names in such a way that the reader knows what the differences offer
 Bad:
 
  ``` typescript
- function isBetween(a1: number, a2: number, a3: number): boolean {
-   return a2 <= a1 && a1 <= a3;
- }
+ function isBetween(a1: number, a2: number, a3: number): boolean {}
 ```
 
 Good: 
 
 ``` typescript
- function isBetween(value: number, left: number, right: number): boolean {
-   return left <= value && value <= right;
- }
+ function isBetween(value: number, left: number, right: number): boolean {}
 ```
 
 **Use pronounceable variable names**
@@ -143,6 +160,27 @@ class Subscription {
   public billingAddressId: number;
   public shippingAddressId: number;
 }
+```
+
+**Don't use abbreviations**
+
+Bad:
+
+``` typescript
+class App {
+  public usr: string;
+  public pwd: string;
+  public authTkn: string;
+}
+```
+
+Good:
+
+``` typescript
+class Application {
+  public username: string;
+  public password: string;
+  public authenticationToken: string;
 ```
 
 **Avoid mental mapping**
@@ -200,7 +238,7 @@ function print(car: Car): void {
 
 ### Naming Conventions
 
-* Use camelCase for variable and function names
+* Use camelCase for variable and function names (except for React functional components)
 
 Bad:
 
@@ -214,6 +252,22 @@ Good:
 ``` typescript
 var fooVar;
 function barFunc() { }
+```
+
+* Use PascalCase for React functional components
+
+Bad:
+
+``` typescript
+const userProfile: React.FC = () => {
+}
+```
+
+Good:
+
+``` typescript
+const UserProfile: React.FC = () => {
+}
 ```
 
 * Use camelCase of class members, interface members, methods and methods parameters
@@ -304,6 +358,27 @@ Good:
 
 ``` typescript
 const isEnabled = false;
+```
+
+### Naming Arrays
+
+Use plural names for arrays that represent a collection or list of items.
+
+``` typescript 
+const products: Product[] = [product1, product2, product3];
+```
+
+### Naming Objects
+
+Use singular names for objects that represent a single entity or instance of a type.
+
+``` typescript
+const myCar: Car = {
+  make: 'Toyota',
+  model: 'Camry',
+  year: 2022,
+  color: 'Silver',
+};
 ```
 
 ### Brackets
@@ -442,7 +517,141 @@ public method() {
 }
 ```
 
+### Avoid return types
+
+Avoid using return types. In simple functions like makeId, TypeScript knows what you're returning. This return type ends up just being extra code that you need to maintain.
+
+Bad:
+
+```typescript
+function foo(): int {
+}
+
+function foo() {
+    let bar: int = 6;
+}
+```
+
+Good:
+
+```typescript
+function foo() {
+}
+```
+
+### Return Early Principle
+
+The "Return Early" principle is a coding approach that suggests structuring functions or methods so that the expected positive result is returned at the end, and the execution terminates early when conditions are not met. This practice aims to enhance code readability and maintainability. Key observations include:
+
+Nonlinear Flow Issues:
+
+- Nested conditions in traditional approaches make code hard to follow.
+- Difficulty in identifying corresponding "else" blocks, leading to confusing error handling.
+- The need to navigate through nested "ifs" to find the expected positive result.
+
+Return Early Approach:
+
+- Code has one level of indentation, making it more linear and readable.
+- Focus on finding errors first, enhancing bug prevention.
+- Utilizes a fail-fast mindset similar to Test-Driven Development, making code easier to test.
+- Immediate termination on errors prevents unintended code execution.
+
+Bad:
+``` typescript
+def check_number_properties(num):
+    if num > 0:
+        if num % 2 == 0:
+            if num > 10:
+                return;
+            else:
+                return;
+        else:
+            return;
+    else:
+        return;
+```
+
+Good:
+``` typescript
+def check_number_properties(num):
+    if num <= 0:
+        return;
+
+    if num % 2 != 0:
+        return;
+
+    if num <= 10:
+        return;
+
+    return;
+```
+
+## React
+
+### Functional Components
+
+- Define React components as functions, not as classes.
+- Use functional components for simplicity and readability.
+- Utilize hooks for state management and side effects.
+
+Bad:
+```jsx
+class MyComponent extends React.Component {
+  render() {
+    return (
+      <div>
+        <p>{this.props.prop1}</p>
+        <p>{this.props.prop2}</p>
+      </div>
+    );
+  }
+}
+```
+
+Good:
+```jsx
+const MyComponent = ({ prop1, prop2 }) => (
+  <div>
+    <p>{prop1}</p>
+    <p>{prop2}</p>
+  </div>
+);
+```
+
+### Disallow multiple component definition per file
+
+Declaring only one component per file improves readability and reusability of components.
+
+Bad:
+
+```jsx
+var Hello = createReactClass({
+  render: function() {
+    return <div>Hello {this.props.name}</div>;
+  }
+});
+
+var HelloJohn = createReactClass({
+  render: function() {
+    return <Hello name="John" />;
+  }
+});
+```
+
+Good:
+
+```jsx
+var Hello = require('./components/Hello');
+
+var HelloJohn = createReactClass({
+  render: function() {
+    return <Hello name="John" />;
+  }
+});
+```
+
 ## Reference:
 - https://gist.github.com/anichitiandreea/e1d466022d772ea22db56399a7af576b
 - https://www.allisonthackston.com/articles/git-style-guide.html
+- https://medium.com/swlh/return-early-pattern-3d18a41bba8
 
