@@ -16,6 +16,7 @@
     * [Spaces](#spaces)
     * [Semicolons](#semicolons)
     * [Code Comments](#code-comments)
+ * [Reference](#reference)
 
 ## Git
 
@@ -441,7 +442,7 @@ public method() {
 }
 ```
 
-Reference:
-https://gist.github.com/anichitiandreea/e1d466022d772ea22db56399a7af576b
-https://www.allisonthackston.com/articles/git-style-guide.html
+## Reference:
+- https://gist.github.com/anichitiandreea/e1d466022d772ea22db56399a7af576b
+- https://www.allisonthackston.com/articles/git-style-guide.html
 
