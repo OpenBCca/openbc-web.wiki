@@ -37,7 +37,7 @@ Before proceeding with the installation, make sure you have the following prereq
     cd openbc-web
     ```
 
-3. Install dependencies:
+3. Install dependencies(can skip if you want to use docker instead):
 
     ```bash
     npm install
@@ -82,7 +82,17 @@ To run the project locally, follow these steps:
     npm start
     ```
 
+    or 
+
+    ```bash
+    docker-compose up
+    ```
+
+   If you wish to use docker
+
 2. Open your web browser and navigate to [http://localhost:3000](http://localhost:3000).
 
 The project is now running locally, and you can view it in your browser. Keep the terminal open to maintain the project's active state.
+
+
 
