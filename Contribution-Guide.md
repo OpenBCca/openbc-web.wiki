@@ -9,11 +9,11 @@
     -   [For OpenBC Team Members](#for-openbc-team-members)
     -   [For External Contributors](#for-external-contributors)
 -   [Folder Structure](#folder-structure)
-    -   [`.github/`](#.github)
-    -   [`.vscode/`](#.vscode)
-    -   [`public/`](#public)
-    -   [`src/`](#src)
-    -   [`Configuration Files`](#configuration-files)
+    -   [`.github/`](#1-github)
+    -   [`.vscode/`](#2-vscode)
+    -   [`public/`](#3-public)
+    -   [`src/`](#4-src)
+    -   [`Configuration Files`](#5-configuration-files)
 
 ## Setting up the Project Locally
 
