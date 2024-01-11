@@ -26,7 +26,7 @@
   * [React](#react)
     * [Functional Components](#functional-components)
     * [Disallow multiple component definition per file](#disallow-multiple-component-definition-per-file)
-  * [Integrating Material UI in Next.js](#integrating-material-ui-in-next.js)
+  * [Integrating Material UI in Next.js](#integrating-material-ui-in-nextjs)
   * [Reference](#reference)
 
 ## Folders and files
