@@ -26,6 +26,7 @@
   * [React](#react)
     * [Functional Components](#functional-components)
     * [Disallow multiple component definition per file](#disallow-multiple-component-definition-per-file)
+  * [Integrating Material UI in Next.js](#integrating-material-ui-in-next.js)
   * [Reference](#reference)
 
 ## Folders and files
@@ -649,6 +650,10 @@ var HelloJohn = createReactClass({
   }
 });
 ```
+
+## Integrating Material UI in Next.js
+- Follow the config guide from MUI: https://mui.com/material-ui/guides/nextjs/#configuration
+- Material UI - Next.js App Router example: https://github.com/mui/material-ui/tree/master/examples/material-ui-nextjs
 
 ## Reference:
 - https://gist.github.com/anichitiandreea/e1d466022d772ea22db56399a7af576b
