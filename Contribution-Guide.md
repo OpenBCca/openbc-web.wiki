@@ -6,8 +6,10 @@
 -   [Referencing the Style Guide](#referencing-the-style-guide)
 -   [Branch Naming Convention](#branch-naming-convention)
 -   [Contributing Process](#contributing-process)
+    -   [Before Starting to Code](#before-starting-to-code)
     -   [For OpenBC Team Members](#for-openbc-team-members)
     -   [For External Contributors](#for-external-contributors)
+    -   [After Creating the Pull Request](#after-creating-the-pull-request)
 -   [Folder Structure](#folder-structure)
     -   [`.github/`](#1-github)
     -   [`.vscode/`](#2-vscode)
@@ -32,7 +34,19 @@ Follow the branch naming convention for clarity:
 ## Contributing Process
 
 [How to Contribute to an Open Source Project on GitHub](https://egghead.io/courses/how-to-contribute-to-an-open-source-project-on-github)
+### Before Starting to Code
 
+1. **Choose an Issue:**
+   - Browse the [Open Issues](https://github.com/OpenBCca/openbc-web/issues) section.
+   - Choose an issue that aligns with your skills or interests.
+   - Assign yourself to the issue to indicate that you're working on it.
+   - If you have any questions or need clarification regarding the issue, feel free to ask in the issue thread section.
+2. **Project Board**
+   - Navigate to the [project board](https://github.com/orgs/OpenBCca/projects/1).
+   - Locate the corresponding task card for your feature.
+   - Drag the card to the 'In Progress' column to signify that you are actively working on it.
+
+**Note:** This process helps in keeping the project board up-to-date and provides clear visibility into the status of ongoing tasks.
 ### For OpenBC Team Member
 
 If you are a member of the OpenBC team:
@@ -53,85 +67,94 @@ If you are an external contributor:
 4. Implement your changes on the branch.
 5. When ready, create a pull request against the main branch of the original OpenBC-Web repository.
 
+### After Creating the Pull Request
+
+1. Navigate to the [project board](https://github.com/orgs/OpenBCca/projects/1) again.
+2. Locate the corresponding task card for your feature.
+3. Drag the card to the 'In Review'.
+4. Link the pull request you created to the related issue on the task card.
+
 **Note:** We will review your pull request and either merge it, request changes to it, or close it with an explanation.
 
 ## Folder Structure
 
 This documentation provides a comprehensive overview of the project's folder structure, explaining the purpose of each directory and highlighting key files within.
-
-openbc-web/  
-|-- .github/  
-| |-- workflows/  
-| | |-- nextjs.yml  
-| | |-- pr.yml  
-|-- .vscode/  
-| |-- extensions.json  
-| |-- settings.json  
-|-- public/  
-| |-- next.svg  
-| |-- vercel.svg  
-|-- src  
-| |-- `__tests__`/  
-| | |-- `__snapshots__/`  
-| | | |-- header.snapshots.tsx.snap  
-| | |-- github.mapping.test.ts  
-| | |-- header.snapshot.tsx  
-| |-- app/  
-| | |--about/  
-| | | |--about.page.test.tsx  
-| | | |--about.scss  
-| | | |--page.tsx  
-| | |--join-us/  
-| | | |--join-us.page.test.tsx  
-| | | |--join-us.scss  
-| | | |--page.tsx  
-| | |--projects/  
-| | | |--projects.scss  
-| | | |--page.tsx
-| | |--dataModals/  
-| | | |--link.ts  
-| | | |--project.ts  
-| | |--favicon.ico  
-| | |--globals.scss  
-| | |--layout.tsx  
-| | |--page.tsx  
-| |--client-services/  
-| | |--github.client-service.test.tsx  
-| | |--github.client-service.ts  
-| |--components/  
-| | |--banner/  
-| | | |--banner.scss  
-| | | |--banner.test.tsx  
-| | | |--banner.tsx  
-| | |--footer/  
-| | | |--footer.scss  
-| | | |--footer.tsx  
-| | |--header/  
-| | | |--header.scss  
-| | | |--header.test.tsx  
-| | | |--header-data.tsx  
-| | | |--header.tsx  
-| | |--project/  
-| | | |--project.scss  
-| | | |--project.tsx  
-| |--enum/  
-| | |--header-enum.tsx  
-| |--mapper/  
-| | |--github.mapping.ts  
-| |-- utils/  
-| | |--header-map/
-| | | |--header-map.test.tsx  
-| | | |--header-map.tsx  
-|-- eslintrc.cjs  
-|-- .gitignore  
-|-- package.json  
-|-- package-lock.json  
-|-- jest.config.mjs  
-|-- CODEOWNERS  
-|-- .prettierrc  
-|-- tsconfig.json  
-|-- next.config.js  
+For general folder structure please refer to [Project Info](https://github.com/OpenBCca/openbc-web/wiki/Project-Info#openbc-website-app-structure)
+```
+openbc-web/
+|-- .github/
+|   |-- workflows/
+|   |   |-- nextjs.yml
+|   |   |-- pr.yml
+|-- .vscode/
+|   |-- extensions.json
+|   |-- settings.json
+|-- public/
+|   |-- next.svg
+|   |-- vercel.svg
+|-- src
+|   |-- `__tests__`/
+|   |   |-- `__snapshots__`/
+|   |   |   |-- header.snapshots.tsx.snap
+|   |   |-- github.mapping.test.ts
+|   |   |-- header.snapshot.tsx
+|   |-- app/
+|   |   |--about/
+|   |   |   |-- about.page.test.tsx
+|   |   |   |-- about.scss
+|   |   |   |-- page.tsx
+|   |   |--join-us/
+|   |   |   |-- join-us.page.test.tsx
+|   |   |   |-- join-us.scss
+|   |   |   |-- page.tsx
+|   |   |--projects/
+|   |   |   |-- projects.scss
+|   |   |   |-- page.tsx
+|   |   |--dataModals/
+|   |   |   |-- link.ts
+|   |   |   |-- project.ts
+|   |   |--favicon.ico
+|   |   |--globals.scss
+|   |   |--layout.tsx
+|   |   |--page.tsx
+|   |-- client-services/
+|   |   |-- github.client-service.test.tsx
+|   |   |-- github.client-service.ts
+|   |-- components/
+|   |   |--banner/
+|   |   |   |-- banner.scss
+|   |   |   |-- banner.test.tsx
+|   |   |   |-- banner.tsx
+|   |   |--footer/
+|   |   |   |-- footer.scss
+|   |   |   |-- footer.tsx
+|   |   |--header/
+|   |   |   |-- header.scss
+|   |   |   |-- header.test.tsx
+|   |   |   |-- header-data.tsx
+|   |   |   |-- header.tsx
+|   |   |--project/
+|   |   |   |-- project.scss
+|   |   |   |-- project.tsx
+|   |-- enum/
+|   |   |-- header-enum.tsx
+|   |-- mapper/
+|   |   |-- github.mapping.ts
+|   |-- utils/
+|   |   |--header-map/
+|   |   |   |-- header-map.test.tsx
+|   |   |   |-- header-map.tsx
+|-- eslintrc.cjs
+|-- .gitignore
+|-- package.json
+|-- package-lock.json
+|-- jest.config.mjs
+|-- CODEOWNERS
+|-- .prettierrc
+|-- tsconfig.json
+|-- next.config.js
 |-- README.md
+```
 
 ### 1. `.github/`
 
