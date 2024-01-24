@@ -56,6 +56,7 @@
   - Ensure Header Tags (H1, H2, H3) are used logically.
   - Create High-Quality, Informative Content.
   - Implement Schema Markup for Rich Snippets.
+  - Include descriptive Image Alt Tags for all images
 
 - **Off-Page SEO:**
   - Build High-Quality Backlinks.
@@ -73,6 +74,12 @@
   
 - **Prioritizing Mobile Optimization:** 
   - Ensure a responsive design for mobile users.
+
+- **Robots.txt Optimization:**
+   - The robots.txt file instructs search engine crawlers on which pages to crawl and index and which to avoid.
+Ensure important pages are not blocked unintentionally.
+Disallow access to sensitive or non-essential parts of the site to prevent duplicate content issues.
+Regularly check and update the robots.txt file as your site evolves.
 
 ## **7. Measure and Adjust:**
 
